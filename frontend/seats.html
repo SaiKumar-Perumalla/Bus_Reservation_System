@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Seats</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f6fa;
+        }
+
+        /* HEADER */
+        .header {
+            background:#d32f2f;
+            color:white;
+            padding:15px;
+            font-size:20px;
+        }
+
+        /* BUS CONTAINER */
+        .bus-container {
+            background: white;
+            width: 260px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .driver {
+            text-align: right;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* BUS GRID */
+        .bus {
+            display: grid;
+            grid-template-columns: repeat(5, 45px);
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* SEATS */
+        .seat {
+            width: 45px;
+            height: 45px;
+            background: #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            line-height: 45px;
+            font-size: 12px;
+        }
+
+        .aisle {
+            background: transparent;
+        }
+
+        .selected {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .booked {
+            background: #e74c3c;
+            color: white;
+            cursor: not-allowed;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b71c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">🚌 SAIBUS</div>
+
+<h2>Select Your Seat</h2>
+
+<div class="bus-container">
+
+    <div class="driver">🧑‍✈️ Driver</div>
+
+    <div class="bus" id="bus"></div>
+
+</div>
+
+<button onclick="proceed()">Proceed to Payment</button>
+
+<script>
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+let selectedSeats = [];
+
+/* LOAD 48 SEATS (RECTANGLE BUS) */
+function loadSeats() {
+
+    const busDiv = document.getElementById("bus");
+
+    let seatNumber = 1;
+
+    for (let row = 0; row < 12; row++) {   // 12 rows = 48 seats
+
+        for (let col = 1; col <= 5; col++) {
+
+            const div = document.createElement("div");
+
+            // aisle (middle gap)
+            if (col === 3) {
+                div.className = "aisle";
+                busDiv.appendChild(div);
+                continue;
+            }
+
+            div.className = "seat";
+            div.innerText = seatNumber;
+
+            let currentSeat = seatNumber;
+
+            div.onclick = () => toggleSeat(div, currentSeat);
+
+            busDiv.appendChild(div);
+
+            seatNumber++;
+        }
+    }
+}
+
+/* SELECT / UNSELECT */
+function toggleSeat(seat, number) {
+
+    if (seat.classList.contains("selected")) {
+        seat.classList.remove("selected");
+        selectedSeats = selectedSeats.filter(s => s !== number);
+    } else {
+        seat.classList.add("selected");
+        selectedSeats.push(number);
+    }
+
+    console.log("Selected Seats:", selectedSeats);
+}
+
+/* PROCEED */
+function goToPayment() {
+    const selected = [];
+
+    document.querySelectorAll('.seat.selected').forEach(seat => {
+        selected.push(parseInt(seat.innerText));
+    });
+
+    if (selected.length === 0) {
+        alert("Select seats first");
+        return;
+    }
+
+    localStorage.setItem("selectedSeats", JSON.stringify(selected));
+
+    window.location.href = "payment.html";
+}
+
+/* INITIAL LOAD */
+loadSeats();
+
+</script>
+
+</body>
+</html>

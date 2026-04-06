@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+<div style="background:#d32f2f; color:white; padding:15px; font-size:20px;">
+    🚌 SAIBUS
+</div>
+<h1>👨‍💼 Admin Dashboard</h1>
+
+<button onclick="loadBookings()">Load All Bookings</button>
+
+<ul id="list"></ul>
+
+<script>
+function loadBookings() {
+    fetch("http://localhost:8080/api/bookings")
+        .then(res => res.json())
+        .then(data => {
+            const list = document.getElementById("list");
+            list.innerHTML = "";
+
+            data.forEach(b => {
+                const li = document.createElement("li");
+                li.innerText = b.passengerName + " | " + b.source + " → " + b.destination;
+                list.appendChild(li);
+            });
+        });
+}
+</script>
+
+</body>
+</html>

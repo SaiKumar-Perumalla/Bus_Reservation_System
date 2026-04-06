@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+
+<body>
+<div class="navbar">🚌 SAIBUS</div>
+<h2>Login</h2>
+
+<!-- Username -->
+<input type="text" id="username" placeholder="Enter Username"><br><br>
+
+<!-- Password -->
+<input type="password" id="password" placeholder="Enter Password"><br><br>
+
+<!-- Buttons -->
+<button onclick="login()">Login</button>
+<button onclick="goToRegister()">Register</button>
+
+<script>
+// ✅ LOGIN FUNCTION
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    console.log("Sending:", username, password); // debug
+
+    fetch("http://localhost:8080/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        console.log("Response:", data); // debug
+
+        if (data === "SUCCESS") {
+            alert("Login Successful ✅");
+
+            // 👉 store login state (optional)
+            localStorage.setItem("user", username);
+
+            // 👉 go to next page
+            window.location.href = "index.html";
+        } else {
+            alert("Invalid login ❌");
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        alert("Server error ❌");
+    });
+}
+
+// ✅ REGISTER BUTTON
+function goToRegister() {
+    window.location.href = "register.html";
+}
+</script>
+
+</body>
+</html>

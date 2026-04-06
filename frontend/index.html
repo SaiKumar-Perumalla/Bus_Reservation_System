@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SAIBUS</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f6fa;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #d32f2f;
+            color: white;
+            padding: 15px 30px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* SEARCH BOX */
+        .search-box {
+            background: white;
+            margin: 40px auto;
+            padding: 20px;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .search-box input {
+            padding: 10px;
+            width: 30%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .search-box button {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #b71c1c;
+        }
+
+        /* BUS LIST */
+        .container {
+            width: 60%;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .route {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b71c1c;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">🚌 SAIBUS</div>
+
+<div class="search-box">
+    <input id="from" placeholder="From">
+    <input id="to" placeholder="To">
+    <input id="date" type="date">
+    <button onclick="search()">Search</button>
+</div>
+
+<div class="container">
+    <h2>Available Buses</h2>
+    <div id="results"></div>
+</div>
+
+<script>
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+const API = "http://localhost:8080/api/bus";
+
+function search() {
+
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+
+    fetch(`${API}/search?from=${from}&to=${to}`)
+    .then(res => res.json())
+    .then(data => {
+
+        let html = "";
+
+        data.forEach(bus => {
+            html += `
+                <div class="card">
+                    <div>
+                        <div class="route">${bus.fromCity} → ${bus.toCity}</div>
+                        <div>${bus.name}</div>
+                    </div>
+                    <div>
+                        <div class="price">₹${bus.price}</div>
+                        <button class="btn" onclick="selectBus(${bus.id})">View Seats</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById("results").innerHTML = html;
+
+    });
+}
+
+function selectBus(id) {
+    localStorage.setItem("busId", id);
+    window.location.href = "seats.html";
+}
+
+</script>
+
+</body>
+</html>

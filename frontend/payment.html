@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Page</title>
+</head>
+
+<body>
+<div style="background:#d32f2f; color:white; padding:15px; font-size:20px;">
+    🚌 SAIBUS
+</div>
+<h2>Payment Page</h2>
+
+<!-- 👉 This will display selected seats -->
+<div id="seats"></div>
+
+<!-- 👉 Payment button -->
+<button onclick="confirmBooking()">Pay Now</button>
+
+<script>
+// ✅ 1. Get selected seats from localStorage
+const seats = JSON.parse(localStorage.getItem("selectedSeats")) || [];
+
+// ✅ 2. Show seats on page
+document.getElementById("seats").innerText = "Seats: " + seats.join(",");
+
+// ✅ 3. Call backend API
+function confirmBooking() {
+    const busId = localStorage.getItem("busId");
+
+    fetch(`http://localhost:8080/book/${busId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(seats)
+    })
+    .then(response => {
+        if (response.ok) {
+            alert("Booking Successful 🎉");
+            window.location.href = "index.html";
+        } else {
+            alert("Booking failed ❌");
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Server error ❌");
+    });
+}
+</script>
+
+</body>
+</html>
