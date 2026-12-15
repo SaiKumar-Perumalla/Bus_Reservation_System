@@ -24,7 +24,7 @@ function login() {
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
 
-    console.log("Sending:", username, password); // debug
+    // login request
 
     fetch(API_BASE_URL + "/api/auth/login", {
         method: "POST",
@@ -40,7 +40,7 @@ function login() {
     .then(data => {
         console.log("Response:", data); // debug
 
-        if (data === "SUCCESS") {
+        if (data && data !== "null") {
             alert("Login Successful ✅");
 
             // 👉 store login state (optional)
