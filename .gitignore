@@ -18,15 +18,9 @@ out/
 # Logs
 *.log
 
-
-
-
-
-
-
-
-
-
-
-
-
+# Local secrets / environment
+.env
+.env.*
+!.env.example
+application-local.properties
+**/application-local.properties
