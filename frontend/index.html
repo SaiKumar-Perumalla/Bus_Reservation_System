@@ -115,11 +115,11 @@
     <div id="results"></div>
 </div>
 
-<script>
+<script src="config.js"></script><script>
 if (!localStorage.getItem("loggedIn")) {
     window.location.href = "login.html";
 }
-const API = "http://localhost:8080/api/bus";
+const API = API_BASE_URL + "/api/bus";
 
 function search() {
 
