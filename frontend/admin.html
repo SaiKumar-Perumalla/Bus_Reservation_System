@@ -14,9 +14,9 @@
 
 <ul id="list"></ul>
 
-<script>
+<script src="config.js"></script><script>
 function loadBookings() {
-    fetch("http://localhost:8080/api/bookings")
+    fetch(API_BASE_URL + "/api/bookings")
         .then(res => res.json())
         .then(data => {
             const list = document.getElementById("list");
