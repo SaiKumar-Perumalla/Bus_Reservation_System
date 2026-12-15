@@ -16,7 +16,7 @@
 <!-- 👉 Payment button -->
 <button onclick="confirmBooking()">Pay Now</button>
 
-<script>
+<script src="config.js"></script><script>
 // ✅ 1. Get selected seats from localStorage
 const seats = JSON.parse(localStorage.getItem("selectedSeats")) || [];
 
@@ -27,7 +27,7 @@ document.getElementById("seats").innerText = "Seats: " + seats.join(",");
 function confirmBooking() {
     const busId = localStorage.getItem("busId");
 
-    fetch(`http://localhost:8080/book/${busId}`, {
+    fetch(`${API_BASE_URL}/book/${busId}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(seats)
