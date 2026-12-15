@@ -22,7 +22,7 @@ The project is split into a Spring Boot REST backend and a set of standalone HTM
 - Spring Web
 - Spring Data JPA
 - Gradle
-- MySQL (configured in `application.properties`)
+- MySQL (configured via environment variables)
 - HTML, CSS and JavaScript
 
 ## Project structure
@@ -56,22 +56,46 @@ Bus_Reservation_System/
 
 ## Configuration
 
-Database settings are in `backend/src/main/resources/application.properties`. The committed configuration points to a local MySQL database named `bus_booking` on port 3306. Before running the project:
+Database credentials are **not** stored in the repository. `backend/src/main/resources/application.properties` reads them from environment variables:
 
-1. Create a MySQL database named `bus_booking` (or change the JDBC URL to your own database).
-2. Set `spring.datasource.username` and `spring.datasource.password` to your own local MySQL credentials.
-3. Do not commit real credentials to GitHub; use local configuration or environment variables for anything sensitive.
+- `DB_URL` — JDBC URL (default: `jdbc:mysql://localhost:3306/bus_booking`)
+- `DB_USERNAME` — MySQL username (default: `root`)
+- `DB_PASSWORD` — MySQL password (**required, no default**)
 
-Note: Hibernate is configured with `spring.jpa.hibernate.ddl-auto=update`, so tables are created/updated automatically on startup.
+Before running the backend, create a MySQL database named `bus_booking` (or point `DB_URL` at your own database) and set the environment variables.
+
+macOS / Linux:
+
+```bash
+export DB_URL="jdbc:mysql://localhost:3306/bus_booking"
+export DB_USERNAME="your_mysql_username"
+export DB_PASSWORD="your_mysql_password"
+```
+
+Windows PowerShell:
+
+```powershell
+$env:DB_URL = "jdbc:mysql://localhost:3306/bus_booking"
+$env:DB_USERNAME = "your_mysql_username"
+$env:DB_PASSWORD = "your_mysql_password"
+```
+
+Never commit real credentials to GitHub. Local secret files such as `.env` and `application-local.properties` are covered by `.gitignore`.
+
+> **Security note:** an earlier version of this repository contained a hard-coded database password. It has been removed from the current code, but it remains in Git history, so that old MySQL password must be changed/rotated and must not be reused.
+
+Hibernate is configured with `spring.jpa.hibernate.ddl-auto=update`, so tables are created/updated automatically on startup.
 
 ## Running the backend
+
+Set the environment variables above first, then:
 
 ```bash
 cd backend
 ./gradlew bootRun
 ```
 
-On Windows, use `gradlew.bat bootRun` instead. The backend is configured to run on port 8080.
+On Windows, use `gradlew.bat bootRun` instead.
 
 ## Running the frontend
 
@@ -79,7 +103,6 @@ Open `frontend/index.html` in a browser, or serve the `frontend` folder with any
 
 ## Future improvements
 
-- Move database credentials to environment variables
 - Add automated tests for the REST controllers and booking flow
 - Add screenshots and a short demo
 - Improve validation and error handling in the booking and payment flow
