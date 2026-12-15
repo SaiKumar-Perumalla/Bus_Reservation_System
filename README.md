@@ -137,3 +137,8 @@ Note: free Render web services sleep after a period of inactivity, so the first 
 ### Running locally
 
 Local development is unchanged: start MySQL, set `DB_PASSWORD` (and optionally `DB_URL` / `DB_USERNAME`), run `cd backend && ./gradlew bootRun` (backend on `http://localhost:8080`), then open `frontend/index.html` in a browser. With `frontend/config.js` left at its local default, the pages call the local backend.
+### Live deployment
+
+- **Live demo (GitHub Pages):** https://saikumar-perumalla.github.io/Bus_Reservation_System/
+- **Backend API (Render, free tier):** https://bus-reservation-backend-64e4.onrender.com - the first request after a pause can take about a minute while the free instance wakes up.
+- **Database:** TiDB Cloud Starter (free, MySQL-compatible), database `bus_booking`.
